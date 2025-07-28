@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   IconAlertTriangle, 
-  IconSearch, 
   IconCheck, 
   IconX,
   IconSettings,
@@ -14,22 +13,13 @@ import {
 import { mockConflicts, mockDevices, mockServices } from '../../../shared/services/mockData';
 
 const ConflictList = () => {
-  const [searchTerm, setSearchTerm] = useState('');
   const [selectedSeverity, setSelectedSeverity] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('');
   
   const filteredConflicts = mockConflicts.filter(conflict => {
-    const device = mockDevices.find(d => d.id === conflict.deviceId);
-    const deviceName = device ? device.name : '';
-    
-    const matchesSearch = deviceName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         conflict.port.toString().includes(searchTerm) ||
-                         conflict.services.some(service => 
-                           service.toLowerCase().includes(searchTerm.toLowerCase())
-                         );
     const matchesSeverity = !selectedSeverity || conflict.severity === selectedSeverity;
     const matchesStatus = !selectedStatus || conflict.status === selectedStatus;
-    return matchesSearch && matchesSeverity && matchesStatus;
+    return matchesSeverity && matchesStatus;
   });
 
   const getSeverityIcon = (severity) => {
@@ -214,7 +204,6 @@ const ConflictList = () => {
           <p className="text-base-content/70 mt-1">監控並解決 Port 使用衝突</p>
         </div>
         <button className="btn btn-primary">
-          <IconSearch size={20} />
           重新掃描
         </button>
       </div>
@@ -242,26 +231,10 @@ const ConflictList = () => {
         </div>
       )}
 
-      {/* Filters and Search */}
+      {/* Filters */}
       <div className="card-enhanced">
         <div className="card-body">
-          <div className="flex flex-col lg:flex-row gap-4">
-            {/* Search */}
-            <div className="form-control flex-1">
-              <div className="input-group">
-                <span>
-                  <IconSearch size={20} />
-                </span>
-                <input
-                  type="text"
-                  placeholder="搜尋設備名稱、Port 或服務名稱..."
-                  className="input input-bordered w-full"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
-              </div>
-            </div>
-
+          <div className="flex flex-col sm:flex-row gap-4">
             {/* Severity Filter */}
             <div className="form-control min-w-fit">
               <select
@@ -354,18 +327,17 @@ const ConflictList = () => {
               所有服務的 Port 配置都是正常的
             </p>
             <button className="btn btn-primary">
-              <IconSearch size={20} />
               重新掃描
             </button>
           </div>
         ) : (
           <div className="text-center py-12">
-            <IconSearch size={64} className="mx-auto text-base-content/30 mb-4" />
+            <IconAlertTriangle size={64} className="mx-auto text-base-content/30 mb-4" />
             <h3 className="text-lg font-medium text-base-content/70 mb-2">
               找不到符合條件的衝突
             </h3>
             <p className="text-base-content/50">
-              請調整搜尋條件
+              請調整篩選條件
             </p>
           </div>
         )}

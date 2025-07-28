@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { 
   IconKey, 
-  IconSearch, 
   IconPlus, 
   IconEdit, 
   IconTrash,
@@ -17,16 +16,12 @@ import {
 import { mockCredentials, mockServices, mockDevices } from '../../../shared/services/mockData';
 
 const CredentialList = () => {
-  const [searchTerm, setSearchTerm] = useState('');
   const [selectedType, setSelectedType] = useState('');
   const [showPasswords, setShowPasswords] = useState({});
   
   const filteredCredentials = mockCredentials.filter(credential => {
-    const matchesSearch = credential.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         credential.username.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         credential.description?.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesType = !selectedType || credential.type === selectedType;
-    return matchesSearch && matchesType;
+    return matchesType;
   });
 
   const getTypeIcon = (type) => {
@@ -226,26 +221,10 @@ const CredentialList = () => {
         </div>
       </div>
 
-      {/* Filters and Search */}
+      {/* Filters */}
       <div className="card-enhanced">
         <div className="card-body">
-          <div className="flex flex-col sm:flex-row gap-4">
-            {/* Search */}
-            <div className="form-control flex-1">
-              <div className="input-group">
-                <span>
-                  <IconSearch size={20} />
-                </span>
-                <input
-                  type="text"
-                  placeholder="搜尋帳密名稱、帳號或描述..."
-                  className="input input-bordered w-full"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
-              </div>
-            </div>
-
+          <div className="flex flex-col sm:flex-row justify-between gap-4">
             {/* Type Filter */}
             <div className="form-control min-w-fit">
               <select
@@ -321,7 +300,7 @@ const CredentialList = () => {
             找不到符合條件的帳密
           </h3>
           <p className="text-base-content/50 mb-4">
-            請調整搜尋條件或新增帳密
+            請調整篩選條件或新增帳密
           </p>
           <button className="btn btn-primary">
             <IconPlus size={20} />

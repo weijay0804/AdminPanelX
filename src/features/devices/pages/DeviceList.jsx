@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   IconServer, 
-  IconSearch, 
   IconPlus, 
   IconEdit, 
   IconTrash,
@@ -13,15 +12,11 @@ import {
 import { mockDevices, mockServices } from '../../../shared/services/mockData';
 
 const DeviceList = () => {
-  const [searchTerm, setSearchTerm] = useState('');
   const [selectedType, setSelectedType] = useState('');
   
   const filteredDevices = mockDevices.filter(device => {
-    const matchesSearch = device.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         device.ip.includes(searchTerm) ||
-                         device.location.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesType = !selectedType || device.type === selectedType;
-    return matchesSearch && matchesType;
+    return matchesType;
   });
 
   const getDeviceIcon = (type) => {
@@ -114,26 +109,10 @@ const DeviceList = () => {
         </button>
       </div>
 
-      {/* Filters and Search */}
+      {/* Filters */}
       <div className="card-enhanced">
         <div className="card-body">
-          <div className="flex flex-col sm:flex-row gap-4">
-            {/* Search */}
-            <div className="form-control flex-1">
-              <div className="input-group">
-                <span>
-                  <IconSearch size={20} />
-                </span>
-                <input
-                  type="text"
-                  placeholder="搜尋設備名稱、IP 或位置..."
-                  className="input input-bordered w-full"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
-              </div>
-            </div>
-
+          <div className="flex justify-start">
             {/* Type Filter */}
             <div className="form-control min-w-fit">
               <select
@@ -185,7 +164,7 @@ const DeviceList = () => {
             找不到符合條件的設備
           </h3>
           <p className="text-base-content/50 mb-4">
-            請調整搜尋條件或新增設備
+            請調整篩選條件或新增設備
           </p>
           <button className="btn btn-primary">
             <IconPlus size={20} />

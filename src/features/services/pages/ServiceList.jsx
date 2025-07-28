@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   IconSettings, 
-  IconSearch, 
   IconPlus, 
   IconEdit, 
   IconTrash,
@@ -17,17 +16,13 @@ import {
 import { mockServices, mockDevices } from '../../../shared/services/mockData';
 
 const ServiceList = () => {
-  const [searchTerm, setSearchTerm] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('');
   const [selectedExecutionType, setSelectedExecutionType] = useState('');
   
   const filteredServices = mockServices.filter(service => {
-    const matchesSearch = service.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         service.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         service.port.toString().includes(searchTerm);
     const matchesStatus = !selectedStatus || service.status === selectedStatus;
     const matchesExecution = !selectedExecutionType || service.executionType === selectedExecutionType;
-    return matchesSearch && matchesStatus && matchesExecution;
+    return matchesStatus && matchesExecution;
   });
 
   const getStatusIcon = (status) => {
@@ -168,26 +163,10 @@ const ServiceList = () => {
         </button>
       </div>
 
-      {/* Filters and Search */}
+      {/* Filters */}
       <div className="card-enhanced">
         <div className="card-body">
-          <div className="flex flex-col lg:flex-row gap-4">
-            {/* Search */}
-            <div className="form-control flex-1">
-              <div className="input-group">
-                <span>
-                  <IconSearch size={20} />
-                </span>
-                <input
-                  type="text"
-                  placeholder="搜尋服務名稱、描述或 Port..."
-                  className="input input-bordered w-full"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
-              </div>
-            </div>
-
+          <div className="flex flex-col sm:flex-row gap-4">
             {/* Status Filter */}
             <div className="form-control min-w-fit">
               <select
@@ -264,7 +243,7 @@ const ServiceList = () => {
             找不到符合條件的服務
           </h3>
           <p className="text-base-content/50 mb-4">
-            請調整搜尋條件或新增服務
+            請調整篩選條件或新增服務
           </p>
           <button className="btn btn-primary">
             <IconPlus size={20} />
