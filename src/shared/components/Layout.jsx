@@ -7,12 +7,16 @@ import {
   IconKey, 
   IconAlertTriangle,
   IconMenu2,
-  IconX 
+  IconX,
+  IconSun,
+  IconMoon
 } from '@tabler/icons-react';
+import useTheme from '../hooks/useTheme';
 
 const Layout = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
+  const { isDark, actions } = useTheme();
 
   const navigation = [
     { name: '儀表板', href: '/dashboard', icon: IconDashboard },
@@ -53,6 +57,15 @@ const Layout = ({ children }) => {
           <div className="flex-1">
             <h1 className="text-xl font-bold">AdminPanelX</h1>
           </div>
+          <div className="flex-none">
+            <button
+              className="btn btn-ghost btn-circle btn-sm ml-2 theme-toggle-btn"
+              onClick={actions.toggleTheme}
+              title={isDark ? '切換到淺色主題' : '切換到深色主題'}
+            >
+              {isDark ? <IconSun size={20} /> : <IconMoon size={20} />}
+            </button>
+          </div>
         </div>
 
         {/* Main content area */}
@@ -72,8 +85,19 @@ const Layout = ({ children }) => {
         <aside className="min-h-full w-64 bg-base-200">
           {/* Logo */}
           <div className="p-4">
-            <h1 className="text-2xl font-bold text-primary">AdminPanelX</h1>
-            <p className="text-sm text-base-content/70">設備與服務管理平台</p>
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-2xl font-bold text-primary">AdminPanelX</h1>
+                <p className="text-sm text-base-content/70">設備與服務管理平台</p>
+              </div>
+              <button
+                className="btn btn-ghost btn-circle btn-sm ml-2 theme-toggle-btn"
+                onClick={actions.toggleTheme}
+                title={isDark ? '切換到淺色主題' : '切換到深色主題'}
+              >
+                {isDark ? <IconSun size={20} /> : <IconMoon size={20} />}
+              </button>
+            </div>
           </div>
 
           {/* Navigation */}
