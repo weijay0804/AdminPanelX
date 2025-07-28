@@ -233,13 +233,88 @@ const ServiceDetail = () => {
       {service.dependencies && service.dependencies.length > 0 && (
         <div className="card-enhanced">
           <div className="card-body">
-            <h2 className="card-title">服務依賴</h2>
-            <div className="flex flex-wrap gap-2 mt-4">
-              {service.dependencies.map((dep, index) => (
-                <div key={index} className="badge badge-outline badge-lg">
-                  {dep}
+            <h2 className="card-title flex items-center gap-2">
+              <IconSettings size={24} />
+              服務依賴
+            </h2>
+            <div className="space-y-3 mt-4">
+              {service.dependencies.map((depName, index) => {
+                const depService = mockServices.find(s => s.name === depName);
+                const depStatus = depService?.status || 'unknown';
+                const depStatusBadge = 
+                  depStatus === 'running' ? 'badge-success' :
+                  depStatus === 'stopped' ? 'badge-warning' :
+                  depStatus === 'error' ? 'badge-error' : 'badge-ghost';
+                const depStatusText = 
+                  depStatus === 'running' ? '運行中' :
+                  depStatus === 'stopped' ? '已停止' :
+                  depStatus === 'error' ? '錯誤' : '未知';
+                
+                return (
+                  <div key={index} className="flex items-center justify-between p-3 bg-base-200 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <div className={`p-2 rounded ${ 
+                        depStatus === 'running' ? 'bg-success/10' : 
+                        depStatus === 'error' ? 'bg-error/10' : 'bg-warning/10'
+                      }`}>
+                        <IconSettings size={16} className={
+                          depStatus === 'running' ? 'text-success' : 
+                          depStatus === 'error' ? 'text-error' : 'text-warning'
+                        } />
+                      </div>
+                      <div>
+                        <div className="font-medium">{depName}</div>
+                        {depService && (
+                          <div className="text-xs text-base-content/60">
+                            Port: {depService.port} • {depService.executionType}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className={`badge ${depStatusBadge} badge-sm`}>
+                        {depStatusText}
+                      </div>
+                      {depService && (
+                        <Link 
+                          to={`/services/${depService.id}`}
+                          className="btn btn-ghost btn-xs"
+                        >
+                          查看
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            
+            {/* Dependency Health Summary */}
+            <div className="mt-6 p-4 bg-base-100 rounded-lg border border-base-300">
+              <div className="text-sm font-medium mb-2">依賴健康狀態</div>
+              <div className="flex gap-4 text-xs">
+                <div className="flex items-center gap-1">
+                  <div className="w-2 h-2 rounded-full bg-success"></div>
+                  <span>運行中: {service.dependencies.filter(dep => {
+                    const depService = mockServices.find(s => s.name === dep);
+                    return depService?.status === 'running';
+                  }).length}</span>
                 </div>
-              ))}
+                <div className="flex items-center gap-1">
+                  <div className="w-2 h-2 rounded-full bg-warning"></div>
+                  <span>已停止: {service.dependencies.filter(dep => {
+                    const depService = mockServices.find(s => s.name === dep);
+                    return depService?.status === 'stopped';
+                  }).length}</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <div className="w-2 h-2 rounded-full bg-error"></div>
+                  <span>錯誤: {service.dependencies.filter(dep => {
+                    const depService = mockServices.find(s => s.name === dep);
+                    return depService?.status === 'error';
+                  }).length}</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

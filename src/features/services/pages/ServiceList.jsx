@@ -114,6 +114,18 @@ const ServiceList = () => {
                 <span className="font-mono text-xs">{service.dockerImage}</span>
               </div>
             )}
+            {service.dependencies && service.dependencies.length > 0 && (
+              <div className="text-sm mt-2">
+                <span className="text-base-content/70">依賴服務:</span>
+                <div className="flex flex-wrap gap-1 mt-1">
+                  {service.dependencies.map((dep, index) => (
+                    <div key={index} className="badge badge-outline badge-xs">
+                      {dep}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             {service.description && (
               <div className="text-sm text-base-content/70 mt-2">
                 {service.description}
@@ -203,11 +215,18 @@ const ServiceList = () => {
           <div className="stat-desc">正常運行</div>
         </div>
         <div className="stat">
-          <div className="stat-title">Docker 服務</div>
+          <div className="stat-title">有依賴服務</div>
           <div className="stat-value text-info">
-            {mockServices.filter(s => s.executionType === 'Docker').length}
+            {mockServices.filter(s => s.dependencies && s.dependencies.length > 0).length}
           </div>
-          <div className="stat-desc">容器化部署</div>
+          <div className="stat-desc">具有依賴關係</div>
+        </div>
+        <div className="stat">
+          <div className="stat-title">獨立服務</div>
+          <div className="stat-value text-warning">
+            {mockServices.filter(s => !s.dependencies || s.dependencies.length === 0).length}
+          </div>
+          <div className="stat-desc">無依賴服務</div>
         </div>
       </div>
 
