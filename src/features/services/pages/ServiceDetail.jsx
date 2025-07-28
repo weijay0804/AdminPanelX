@@ -11,9 +11,6 @@ import {
   IconBrandDocker,
   IconTerminal2,
   IconKey,
-  IconCpu,
-  IconChartBar,
-  IconDatabase,
   IconEye,
   IconEyeOff
 } from '@tabler/icons-react';
@@ -173,37 +170,6 @@ const ServiceDetail = () => {
         </div>
       </div>
 
-      {/* Resource Usage */}
-      {service.resourceUsage && (
-        <div className="card-enhanced">
-          <div className="card-body">
-            <h2 className="card-title">資源使用情況</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-              <div className="stat">
-                <div className="stat-figure text-primary">
-                  <IconCpu size={32} />
-                </div>
-                <div className="stat-title">CPU 使用率</div>
-                <div className="stat-value text-primary">{service.resourceUsage.cpu}%</div>
-              </div>
-              <div className="stat">
-                <div className="stat-figure text-secondary">
-                  <IconChartBar size={32} />
-                </div>
-                <div className="stat-title">記憶體使用</div>
-                <div className="stat-value text-secondary">{service.resourceUsage.memory}MB</div>
-              </div>
-              <div className="stat">
-                <div className="stat-figure text-accent">
-                  <IconDatabase size={32} />
-                </div>
-                <div className="stat-title">磁碟使用</div>
-                <div className="stat-value text-accent">{service.resourceUsage.disk}MB</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Environment Variables */}
       {service.environmentVars && Object.keys(service.environmentVars).length > 0 && (

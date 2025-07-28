@@ -114,16 +114,6 @@ const ServiceList = () => {
                 <span className="font-mono text-xs">{service.dockerImage}</span>
               </div>
             )}
-            {service.resourceUsage && (
-              <div className="text-sm">
-                <span className="text-base-content/70">資源使用:</span>
-                <div className="text-xs mt-1">
-                  CPU: {service.resourceUsage.cpu}% | 
-                  RAM: {service.resourceUsage.memory}MB | 
-                  Disk: {service.resourceUsage.disk}MB
-                </div>
-              </div>
-            )}
             {service.description && (
               <div className="text-sm text-base-content/70 mt-2">
                 {service.description}
@@ -218,13 +208,6 @@ const ServiceList = () => {
             {mockServices.filter(s => s.executionType === 'Docker').length}
           </div>
           <div className="stat-desc">容器化部署</div>
-        </div>
-        <div className="stat">
-          <div className="stat-title">平均 CPU</div>
-          <div className="stat-value text-warning">
-            {(mockServices.reduce((acc, s) => acc + (s.resourceUsage?.cpu || 0), 0) / mockServices.length).toFixed(1)}%
-          </div>
-          <div className="stat-desc">平均使用率</div>
         </div>
       </div>
 
