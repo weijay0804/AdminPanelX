@@ -2,3 +2,27 @@
 @plugin "daisyui" {
     themes: emerald --default, dim --prefersdark;
 }
+
+/* 增強的卡片樣式 - 針對暗色主題優化 */
+.card-enhanced {
+    @apply card shadow-lg;
+    background: hsl(var(--b1));
+}
+
+[data-theme='dim'] .card-enhanced {
+    @apply border border-base-300;
+    background: hsl(var(--b2));
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+}
+
+/* 增強的統計卡片樣式 */
+.stats-enhanced {
+    @apply stats shadow-lg;
+    background: hsl(var(--b1));
+}
+
+[data-theme='dim'] .stats-enhanced {
+    @apply border border-base-300;
+    background: hsl(var(--b2));
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}

@@ -76,7 +76,7 @@ const ServiceList = () => {
     const ExecutionIcon = getExecutionIcon(service.executionType);
     
     return (
-      <div className="card bg-base-100 shadow hover:shadow-lg transition-shadow">
+      <div className="card-enhanced hover:shadow-lg transition-shadow">
         <div className="card-body">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
@@ -169,7 +169,7 @@ const ServiceList = () => {
       </div>
 
       {/* Filters and Search */}
-      <div className="card bg-base-100 shadow">
+      <div className="card-enhanced">
         <div className="card-body">
           <div className="flex flex-col lg:flex-row gap-4">
             {/* Search */}

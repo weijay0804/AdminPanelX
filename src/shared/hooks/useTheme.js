@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 const useTheme = () => {
   const [theme, setTheme] = useState('emerald');
@@ -12,21 +12,21 @@ const useTheme = () => {
   };
 
   // 從 localStorage 獲取保存的主題，如果沒有則使用系統偏好
-  const getSavedTheme = () => {
+  const getSavedTheme = useCallback(() => {
     if (typeof window !== 'undefined') {
       const savedTheme = localStorage.getItem('adminpanelx-theme');
       return savedTheme || getSystemPreference();
     }
     return 'emerald';
-  };
+  }, []);
 
   // 應用主題到 document
-  const applyTheme = (themeName) => {
+  const applyTheme = useCallback((themeName) => {
     if (typeof window !== 'undefined') {
       document.documentElement.setAttribute('data-theme', themeName);
       localStorage.setItem('adminpanelx-theme', themeName);
     }
-  };
+  }, []);
 
   // 初始化主題
   useEffect(() => {
@@ -50,7 +50,7 @@ const useTheme = () => {
       mediaQuery.addListener(handleChange);
       return () => mediaQuery.removeListener(handleChange);
     }
-  }, []);
+  }, [getSavedTheme, applyTheme]);
 
   // 切換主題
   const toggleTheme = () => {

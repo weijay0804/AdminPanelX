@@ -12,7 +12,7 @@ const Dashboard = () => {
   const stats = mockDashboardStats;
 
   const StatCard = ({ title, value, icon: Icon, trend, color = 'primary' }) => (
-    <div className="stats shadow bg-base-100">
+    <div className="stats-enhanced">
       <div className="stat">
         <div className="stat-figure text-primary">
           <Icon size={32} className={`text-${color}`} />
@@ -32,7 +32,7 @@ const Dashboard = () => {
   const RecentActivity = () => {
     const recentServices = mockServices.slice(0, 3);
     return (
-      <div className="card bg-base-100 shadow">
+      <div className="card-enhanced">
         <div className="card-body">
           <h2 className="card-title">最近活動</h2>
           <div className="space-y-3">
@@ -76,7 +76,7 @@ const Dashboard = () => {
   };
 
   const DeviceOverview = () => (
-    <div className="card bg-base-100 shadow">
+    <div className="card-enhanced">
       <div className="card-body">
         <h2 className="card-title">設備概覽</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -92,7 +92,7 @@ const Dashboard = () => {
   );
 
   const ServiceStatus = () => (
-    <div className="card bg-base-100 shadow">
+    <div className="card-enhanced">
       <div className="card-body">
         <h2 className="card-title">服務狀態</h2>
         <div className="space-y-3">

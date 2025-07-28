@@ -77,7 +77,7 @@ const DeviceDetail = () => {
     const StatusIcon = getServiceStatusIcon(service.status);
     
     return (
-      <div className="card bg-base-100 shadow">
+      <div className="card-enhanced">
         <div className="card-body">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
@@ -152,7 +152,7 @@ const DeviceDetail = () => {
       </div>
 
       {/* Device Info Card */}
-      <div className="card bg-base-100 shadow">
+      <div className="card-enhanced">
         <div className="card-body">
           <h2 className="card-title">設備詳細資訊</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
@@ -256,7 +256,7 @@ const DeviceDetail = () => {
       </div>
 
       {/* Quick Actions */}
-      <div className="card bg-base-100 shadow">
+      <div className="card-enhanced">
         <div className="card-body">
           <h3 className="card-title">快速操作</h3>
           <div className="flex flex-wrap gap-2 mt-4">

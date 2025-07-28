@@ -85,7 +85,7 @@ const ConflictList = () => {
     const device = mockDevices.find(d => d.id === conflict.deviceId);
     
     return (
-      <div className={`card bg-base-100 shadow hover:shadow-lg transition-shadow border-l-4 ${
+      <div className={`card-enhanced hover:shadow-lg transition-shadow border-l-4 ${
         conflict.severity === 'high' ? 'border-l-error' : 
         conflict.severity === 'medium' ? 'border-l-warning' : 'border-l-info'
       }`}>
@@ -243,7 +243,7 @@ const ConflictList = () => {
       )}
 
       {/* Filters and Search */}
-      <div className="card bg-base-100 shadow">
+      <div className="card-enhanced">
         <div className="card-body">
           <div className="flex flex-col lg:flex-row gap-4">
             {/* Search */}
@@ -372,7 +372,7 @@ const ConflictList = () => {
       </div>
 
       {/* Prevention Tips */}
-      <div className="card bg-base-100 shadow">
+      <div className="card-enhanced">
         <div className="card-body">
           <h3 className="card-title">預防 Port 衝突建議</h3>
           <div className="mt-4 space-y-2">

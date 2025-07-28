@@ -132,7 +132,7 @@ const ServiceDetail = () => {
       </div>
 
       {/* Service Info Card */}
-      <div className="card bg-base-100 shadow">
+      <div className="card-enhanced">
         <div className="card-body">
           <h2 className="card-title">服務詳細資訊</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
@@ -175,7 +175,7 @@ const ServiceDetail = () => {
 
       {/* Resource Usage */}
       {service.resourceUsage && (
-        <div className="card bg-base-100 shadow">
+        <div className="card-enhanced">
           <div className="card-body">
             <h2 className="card-title">資源使用情況</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
@@ -207,7 +207,7 @@ const ServiceDetail = () => {
 
       {/* Environment Variables */}
       {service.environmentVars && Object.keys(service.environmentVars).length > 0 && (
-        <div className="card bg-base-100 shadow">
+        <div className="card-enhanced">
           <div className="card-body">
             <h2 className="card-title">環境變數</h2>
             <div className="overflow-x-auto mt-4">
@@ -243,7 +243,7 @@ const ServiceDetail = () => {
 
       {/* Mount Paths */}
       {service.mountPaths && service.mountPaths.length > 0 && (
-        <div className="card bg-base-100 shadow">
+        <div className="card-enhanced">
           <div className="card-body">
             <h2 className="card-title">掛載路徑</h2>
             <div className="space-y-2 mt-4">
@@ -265,7 +265,7 @@ const ServiceDetail = () => {
 
       {/* Dependencies */}
       {service.dependencies && service.dependencies.length > 0 && (
-        <div className="card bg-base-100 shadow">
+        <div className="card-enhanced">
           <div className="card-body">
             <h2 className="card-title">服務依賴</h2>
             <div className="flex flex-wrap gap-2 mt-4">
@@ -281,7 +281,7 @@ const ServiceDetail = () => {
 
       {/* Credentials */}
       {serviceCredentials.length > 0 && (
-        <div className="card bg-base-100 shadow">
+        <div className="card-enhanced">
           <div className="card-body">
             <h2 className="card-title flex items-center gap-2">
               <IconKey size={24} />
@@ -345,7 +345,7 @@ const ServiceDetail = () => {
       )}
 
       {/* Quick Actions */}
-      <div className="card bg-base-100 shadow">
+      <div className="card-enhanced">
         <div className="card-body">
           <h3 className="card-title">快速操作</h3>
           <div className="flex flex-wrap gap-2 mt-4">
@@ -363,7 +363,7 @@ const ServiceDetail = () => {
       </div>
 
       {/* Timestamps */}
-      <div className="card bg-base-100 shadow">
+      <div className="card-enhanced">
         <div className="card-body">
           <h3 className="card-title">時間資訊</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
