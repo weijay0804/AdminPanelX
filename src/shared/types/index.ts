@@ -17,6 +17,7 @@ export interface Service {
   port: number;
   status: 'running' | 'stopped' | 'error';
   executionType: 'Docker' | 'Binary' | 'Systemd';
+  serviceType: 'Business' | 'Infrastructure';
   dockerImage?: string;
   dockerContainer?: string;
   environmentVars?: Record<string, string>;

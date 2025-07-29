@@ -148,6 +148,12 @@ const ServiceDetail = () => {
               <div className="text-sm text-base-content/70">狀態</div>
               <div className="font-medium">{getStatusText(service.status)}</div>
             </div>
+            <div>
+              <div className="text-sm text-base-content/70">服務類型</div>
+              <div className={`badge ${service.serviceType === 'Business' ? 'badge-primary' : 'badge-secondary'} badge-lg mt-1`}>
+                {service.serviceType === 'Business' ? '業務服務' : '基礎設施'}
+              </div>
+            </div>
             {service.dockerImage && (
               <div className="md:col-span-2 lg:col-span-3">
                 <div className="text-sm text-base-content/70">Docker Image</div>
@@ -263,7 +269,16 @@ const ServiceDetail = () => {
                         } />
                       </div>
                       <div>
-                        <div className="font-medium">{depName}</div>
+                        <div className="flex items-center gap-2">
+                          <span className="font-medium">{depName}</span>
+                          {depService && (
+                            <div className={`badge badge-xs ${
+                              depService.serviceType === 'Business' ? 'badge-primary' : 'badge-secondary'
+                            }`}>
+                              {depService.serviceType === 'Business' ? '業務' : '基礎'}
+                            </div>
+                          )}
+                        </div>
                         {depService && (
                           <div className="text-xs text-base-content/60">
                             Port: {depService.port} • {depService.executionType}
@@ -384,24 +399,6 @@ const ServiceDetail = () => {
           </div>
         </div>
       )}
-
-      {/* Quick Actions */}
-      <div className="card-enhanced">
-        <div className="card-body">
-          <h3 className="card-title">快速操作</h3>
-          <div className="flex flex-wrap gap-2 mt-4">
-            <button className="btn btn-primary">
-              {service.status === 'running' ? '重新啟動' : '啟動服務'}
-            </button>
-            <button className="btn btn-outline">查看日誌</button>
-            <button className="btn btn-outline">效能監控</button>
-            <button className="btn btn-outline">備份設定</button>
-            {service.dockerContainer && (
-              <button className="btn btn-outline">進入容器</button>
-            )}
-          </div>
-        </div>
-      </div>
 
       {/* Timestamps */}
       <div className="card-enhanced">

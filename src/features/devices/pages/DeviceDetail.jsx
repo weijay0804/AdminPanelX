@@ -255,18 +255,6 @@ const DeviceDetail = () => {
         )}
       </div>
 
-      {/* Quick Actions */}
-      <div className="card-enhanced">
-        <div className="card-body">
-          <h3 className="card-title">快速操作</h3>
-          <div className="flex flex-wrap gap-2 mt-4">
-            <button className="btn btn-outline">SSH 連接</button>
-            <button className="btn btn-outline">監控儀表板</button>
-            <button className="btn btn-outline">系統日誌</button>
-            <button className="btn btn-outline">備份設定</button>
-          </div>
-        </div>
-      </div>
     </div>
   );
 };

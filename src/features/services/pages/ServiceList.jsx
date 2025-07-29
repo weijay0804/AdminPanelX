@@ -18,11 +18,13 @@ import { mockServices, mockDevices } from '../../../shared/services/mockData';
 const ServiceList = () => {
   const [selectedStatus, setSelectedStatus] = useState('');
   const [selectedExecutionType, setSelectedExecutionType] = useState('');
+  const [selectedServiceType, setSelectedServiceType] = useState('');
   
   const filteredServices = mockServices.filter(service => {
     const matchesStatus = !selectedStatus || service.status === selectedStatus;
     const matchesExecution = !selectedExecutionType || service.executionType === selectedExecutionType;
-    return matchesStatus && matchesExecution;
+    const matchesServiceType = !selectedServiceType || service.serviceType === selectedServiceType;
+    return matchesStatus && matchesExecution && matchesServiceType;
   });
 
   const getStatusIcon = (status) => {
@@ -66,6 +68,22 @@ const ServiceList = () => {
     return device ? device.name : '未知設備';
   };
 
+  const getServiceTypeBadge = (serviceType) => {
+    switch (serviceType) {
+      case 'Business': return 'badge-primary';
+      case 'Infrastructure': return 'badge-secondary';
+      default: return 'badge-ghost';
+    }
+  };
+
+  const getServiceTypeText = (serviceType) => {
+    switch (serviceType) {
+      case 'Business': return '業務服務';
+      case 'Infrastructure': return '基礎設施';
+      default: return '未知';
+    }
+  };
+
   const ServiceCard = ({ service }) => {
     const StatusIcon = getStatusIcon(service.status);
     const ExecutionIcon = getExecutionIcon(service.executionType);
@@ -73,9 +91,9 @@ const ServiceList = () => {
     return (
       <div className="card-enhanced hover:shadow-lg transition-shadow">
         <div className="card-body">
-          <div className="flex items-start justify-between">
-            <div className="flex items-center gap-3">
-              <div className={`p-2 rounded-lg ${
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
+              <div className={`p-2 rounded-lg flex-shrink-0 ${
                 service.status === 'running' ? 'bg-success/10' : 
                 service.status === 'error' ? 'bg-error/10' : 'bg-warning/10'
               }`}>
@@ -84,15 +102,20 @@ const ServiceList = () => {
                   service.status === 'error' ? 'text-error' : 'text-warning'
                 } />
               </div>
-              <div>
-                <h4 className="card-title text-lg">{service.name}</h4>
+              <div className="min-w-0 flex-1">
+                <h4 className="card-title text-lg leading-tight">{service.name}</h4>
                 <div className="text-sm text-base-content/70">
                   {getDeviceName(service.deviceId)}
                 </div>
               </div>
             </div>
-            <div className={`badge ${getStatusBadge(service.status)}`}>
-              {getStatusText(service.status)}
+            <div className="flex flex-wrap gap-2 flex-shrink-0">
+              <div className={`badge ${getServiceTypeBadge(service.serviceType)} badge-sm`}>
+                {getServiceTypeText(service.serviceType)}
+              </div>
+              <div className={`badge ${getStatusBadge(service.status)}`}>
+                {getStatusText(service.status)}
+              </div>
             </div>
           </div>
 
@@ -111,7 +134,7 @@ const ServiceList = () => {
             {service.dockerImage && (
               <div className="flex justify-between text-sm">
                 <span className="text-base-content/70">Image:</span>
-                <span className="font-mono text-xs">{service.dockerImage}</span>
+                <span className="font-mono text-xs truncate ml-2">{service.dockerImage}</span>
               </div>
             )}
             {service.dependencies && service.dependencies.length > 0 && (
@@ -133,7 +156,7 @@ const ServiceList = () => {
             )}
           </div>
 
-          <div className="card-actions justify-end mt-4">
+          <div className="card-actions justify-end mt-4 gap-2">
             <Link to={`/services/${service.id}`} className="btn btn-primary btn-sm">
               <IconEye size={16} />
               查看詳情
@@ -183,6 +206,19 @@ const ServiceList = () => {
               </select>
             </div>
 
+            {/* Service Type Filter */}
+            <div className="form-control min-w-fit">
+              <select
+                className="select select-bordered"
+                value={selectedServiceType}
+                onChange={(e) => setSelectedServiceType(e.target.value)}
+              >
+                <option value="">所有服務類型</option>
+                <option value="Business">業務服務</option>
+                <option value="Infrastructure">基礎設施</option>
+              </select>
+            </div>
+
             {/* Execution Type Filter */}
             <div className="form-control min-w-fit">
               <select
@@ -215,18 +251,18 @@ const ServiceList = () => {
           <div className="stat-desc">正常運行</div>
         </div>
         <div className="stat">
-          <div className="stat-title">有依賴服務</div>
-          <div className="stat-value text-info">
-            {mockServices.filter(s => s.dependencies && s.dependencies.length > 0).length}
+          <div className="stat-title">業務服務</div>
+          <div className="stat-value text-primary">
+            {mockServices.filter(s => s.serviceType === 'Business').length}
           </div>
-          <div className="stat-desc">具有依賴關係</div>
+          <div className="stat-desc">核心業務邏輯</div>
         </div>
         <div className="stat">
-          <div className="stat-title">獨立服務</div>
-          <div className="stat-value text-warning">
-            {mockServices.filter(s => !s.dependencies || s.dependencies.length === 0).length}
+          <div className="stat-title">基礎設施</div>
+          <div className="stat-value text-secondary">
+            {mockServices.filter(s => s.serviceType === 'Infrastructure').length}
           </div>
-          <div className="stat-desc">無依賴服務</div>
+          <div className="stat-desc">支援服務</div>
         </div>
       </div>
 
