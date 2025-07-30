@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { IconX, IconPlus, IconEye, IconEyeOff, IconWorld, IconDatabase, IconTerminal, IconFolders, IconSettings } from '@tabler/icons-react';
 import { mockServices, mockDevices } from '../../../shared/services/mockData';
+import useFormHandler from '../../../shared/hooks/useFormHandler';
+import { validateCredential } from '../../../shared/utils/validation';
 
 const AddCredentialModal = ({ isOpen, onClose, onAdd }) => {
-  const [formData, setFormData] = useState({
+  const initialValues = {
     name: '',
     serviceId: '',
     type: 'Web Console',
@@ -12,70 +14,29 @@ const AddCredentialModal = ({ isOpen, onClose, onAdd }) => {
     url: '',
     tags: [],
     description: ''
-  });
+  };
 
-  const [errors, setErrors] = useState({});
+  const {
+    formData,
+    errors,
+    handleChange,
+    validateForm,
+    resetForm,
+    setFieldValue
+  } = useFormHandler(initialValues, validateCredential);
+
   const [showPassword, setShowPassword] = useState(false);
   const [tagInput, setTagInput] = useState('');
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-    // 清除該欄位的錯誤
-    if (errors[name]) {
-      setErrors(prev => ({
-        ...prev,
-        [name]: ''
-      }));
-    }
-  };
-
   const addTag = () => {
     if (tagInput.trim() && !formData.tags.includes(tagInput.trim())) {
-      setFormData(prev => ({
-        ...prev,
-        tags: [...prev.tags, tagInput.trim()]
-      }));
+      setFieldValue('tags', [...formData.tags, tagInput.trim()]);
       setTagInput('');
     }
   };
 
   const removeTag = (index) => {
-    setFormData(prev => ({
-      ...prev,
-      tags: prev.tags.filter((_, i) => i !== index)
-    }));
-  };
-
-  const validateForm = () => {
-    const newErrors = {};
-    
-    if (!formData.name.trim()) {
-      newErrors.name = '帳密名稱為必填';
-    }
-    
-    if (!formData.serviceId) {
-      newErrors.serviceId = '請選擇服務';
-    }
-    
-    if (!formData.username.trim()) {
-      newErrors.username = '帳號為必填';
-    }
-    
-    if (!formData.password.trim()) {
-      newErrors.password = '密碼為必填';
-    }
-
-    // URL 格式驗證（如果有填寫的話）
-    if (formData.url && !/^https?:\/\/.+/.test(formData.url)) {
-      newErrors.url = 'URL 格式不正確（需要 http:// 或 https://）';
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    setFieldValue('tags', formData.tags.filter((_, i) => i !== index));
   };
 
   const handleSubmit = (e) => {
@@ -98,17 +59,7 @@ const AddCredentialModal = ({ isOpen, onClose, onAdd }) => {
   };
 
   const handleClose = () => {
-    setFormData({
-      name: '',
-      serviceId: '',
-      type: 'Web Console',
-      username: '',
-      password: '',
-      url: '',
-      tags: [],
-      description: ''
-    });
-    setErrors({});
+    resetForm();
     setShowPassword(false);
     setTagInput('');
     onClose();

@@ -1,22 +1,31 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { IconX, IconCheck } from '@tabler/icons-react';
+import useFormHandler from '../../../shared/hooks/useFormHandler';
+import { validateDevice } from '../../../shared/utils/validation';
 
 const EditDeviceModal = ({ isOpen, onClose, onUpdate, device }) => {
-  const [formData, setFormData] = useState({
+  const initialValues = {
     name: '',
     ip: '',
     os: '',
     type: 'Server',
     location: '',
     description: ''
-  });
+  };
 
-  const [errors, setErrors] = useState({});
+  const {
+    formData,
+    errors,
+    handleChange,
+    validateForm,
+    resetForm,
+    setFormValues
+  } = useFormHandler(initialValues, validateDevice);
 
   // 當 device 資料改變時，更新表單資料
   useEffect(() => {
     if (device) {
-      setFormData({
+      setFormValues({
         name: device.name || '',
         ip: device.ip || '',
         os: device.os || '',
@@ -25,47 +34,7 @@ const EditDeviceModal = ({ isOpen, onClose, onUpdate, device }) => {
         description: device.description || ''
       });
     }
-  }, [device]);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-    // 清除該欄位的錯誤
-    if (errors[name]) {
-      setErrors(prev => ({
-        ...prev,
-        [name]: ''
-      }));
-    }
-  };
-
-  const validateForm = () => {
-    const newErrors = {};
-    
-    if (!formData.name.trim()) {
-      newErrors.name = '設備名稱為必填';
-    }
-    
-    if (!formData.ip.trim()) {
-      newErrors.ip = 'IP 位址為必填';
-    } else if (!/^(\d{1,3}\.){3}\d{1,3}$/.test(formData.ip)) {
-      newErrors.ip = 'IP 位址格式不正確';
-    }
-    
-    if (!formData.os.trim()) {
-      newErrors.os = '作業系統為必填';
-    }
-    
-    if (!formData.location.trim()) {
-      newErrors.location = '位置為必填';
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+  }, [device, setFormValues]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -86,15 +55,7 @@ const EditDeviceModal = ({ isOpen, onClose, onUpdate, device }) => {
   };
 
   const handleClose = () => {
-    setFormData({
-      name: '',
-      ip: '',
-      os: '',
-      type: 'Server',
-      location: '',
-      description: ''
-    });
-    setErrors({});
+    resetForm();
     onClose();
   };
 

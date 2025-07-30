@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   IconServer, 
@@ -13,43 +13,62 @@ import { mockDevices, mockServices } from '../../../shared/services/mockData';
 import AddDeviceModal from '../components/AddDeviceModal';
 import EditDeviceModal from '../components/EditDeviceModal';
 import DeleteConfirmModal from '../../../shared/components/DeleteConfirmModal';
+import useCRUDOperations from '../../../shared/hooks/useCRUDOperations';
+import { useMultipleModals } from '../../../shared/hooks/useModal';
 
 const DeviceList = () => {
   const [selectedType, setSelectedType] = useState('');
-  const [devices, setDevices] = useState(mockDevices);
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [editingDevice, setEditingDevice] = useState(null);
-  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const [deletingDevice, setDeletingDevice] = useState(null);
   
-  const filteredDevices = devices.filter(device => {
+  // 使用 CRUD Hook
+  const {
+    items: devices,
+    addItem: addDevice,
+    updateItem: updateDevice,
+    deleteItem: deleteDevice,
+    filterItems
+  } = useCRUDOperations(mockDevices);
+
+  // 使用多重模態框 Hook
+  const {
+    registerModal,
+    openModal,
+    closeModal,
+    isOpen,
+    getCurrentItem
+  } = useMultipleModals();
+
+  // 註冊模態框
+  React.useEffect(() => {
+    registerModal('add');
+    registerModal('edit');
+    registerModal('delete');
+  }, [registerModal]);
+
+  const filteredDevices = filterItems(device => {
     const matchesType = !selectedType || device.type === selectedType;
     return matchesType;
   });
 
   const handleAddDevice = (newDevice) => {
-    setDevices(prev => [...prev, newDevice]);
+    addDevice(newDevice);
   };
 
   const handleEditDevice = (device) => {
-    setEditingDevice(device);
-    setIsEditModalOpen(true);
+    openModal('edit', device);
   };
 
   const handleUpdateDevice = (updatedDevice) => {
-    setDevices(prev => prev.map(device => 
-      device.id === updatedDevice.id ? updatedDevice : device
-    ));
+    updateDevice(updatedDevice);
+    closeModal('edit');
   };
 
   const handleDeleteDevice = (device) => {
-    setDeletingDevice(device);
-    setIsDeleteModalOpen(true);
+    openModal('delete', device);
   };
 
   const confirmDeleteDevice = (device) => {
-    setDevices(prev => prev.filter(d => d.id !== device.id));
+    deleteDevice(device.id);
+    closeModal('delete');
   };
 
   const getDeviceIcon = (type) => {
@@ -144,7 +163,7 @@ const DeviceList = () => {
         </div>
         <button 
           className="btn btn-primary"
-          onClick={() => setIsAddModalOpen(true)}
+          onClick={() => openModal('add')}
         >
           <IconPlus size={20} />
           新增設備
@@ -210,7 +229,7 @@ const DeviceList = () => {
           </p>
           <button 
             className="btn btn-primary"
-            onClick={() => setIsAddModalOpen(true)}
+            onClick={() => openModal('add')}
           >
             <IconPlus size={20} />
             新增設備
@@ -220,28 +239,28 @@ const DeviceList = () => {
 
       {/* Add Device Modal */}
       <AddDeviceModal
-        isOpen={isAddModalOpen}
-        onClose={() => setIsAddModalOpen(false)}
+        isOpen={isOpen('add')}
+        onClose={() => closeModal('add')}
         onAdd={handleAddDevice}
       />
 
       {/* Edit Device Modal */}
       <EditDeviceModal
-        isOpen={isEditModalOpen}
-        onClose={() => setIsEditModalOpen(false)}
+        isOpen={isOpen('edit')}
+        onClose={() => closeModal('edit')}
         onUpdate={handleUpdateDevice}
-        device={editingDevice}
+        device={getCurrentItem('edit')}
       />
 
       {/* Delete Confirm Modal */}
       <DeleteConfirmModal
-        isOpen={isDeleteModalOpen}
-        onClose={() => setIsDeleteModalOpen(false)}
+        isOpen={isOpen('delete')}
+        onClose={() => closeModal('delete')}
         onConfirm={confirmDeleteDevice}
-        item={deletingDevice}
+        item={getCurrentItem('delete')}
         title="刪除設備"
         message="您確定要刪除這個設備嗎？"
-        itemDisplayName={deletingDevice?.name}
+        itemDisplayName={getCurrentItem('delete')?.name}
         description="刪除設備後，該設備上的所有服務資訊也將被移除。此操作無法復原。"
         confirmButtonText="刪除設備"
       />
