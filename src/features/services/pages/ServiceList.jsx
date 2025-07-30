@@ -15,6 +15,8 @@ import {
 } from '@tabler/icons-react';
 import { mockServices, mockDevices } from '../../../shared/services/mockData';
 import AddServiceModal from '../components/AddServiceModal';
+import EditServiceModal from '../components/EditServiceModal';
+import DeleteConfirmModal from '../../../shared/components/DeleteConfirmModal';
 
 const ServiceList = () => {
   const [selectedStatus, setSelectedStatus] = useState('');
@@ -22,6 +24,10 @@ const ServiceList = () => {
   const [selectedServiceType, setSelectedServiceType] = useState('');
   const [services, setServices] = useState(mockServices);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [editingService, setEditingService] = useState(null);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [deletingService, setDeletingService] = useState(null);
   
   const filteredServices = services.filter(service => {
     const matchesStatus = !selectedStatus || service.status === selectedStatus;
@@ -32,6 +38,26 @@ const ServiceList = () => {
 
   const handleAddService = (newService) => {
     setServices(prev => [...prev, newService]);
+  };
+
+  const handleEditService = (service) => {
+    setEditingService(service);
+    setIsEditModalOpen(true);
+  };
+
+  const handleUpdateService = (updatedService) => {
+    setServices(prev => prev.map(service => 
+      service.id === updatedService.id ? updatedService : service
+    ));
+  };
+
+  const handleDeleteService = (service) => {
+    setDeletingService(service);
+    setIsDeleteModalOpen(true);
+  };
+
+  const confirmDeleteService = (service) => {
+    setServices(prev => prev.filter(s => s.id !== service.id));
   };
 
   const getStatusIcon = (status) => {
@@ -168,11 +194,17 @@ const ServiceList = () => {
               <IconEye size={16} />
               查看詳情
             </Link>
-            <button className="btn btn-ghost btn-sm">
+            <button 
+              className="btn btn-ghost btn-sm"
+              onClick={() => handleEditService(service)}
+            >
               <IconEdit size={16} />
               編輯
             </button>
-            <button className="btn btn-error btn-outline btn-sm">
+            <button 
+              className="btn btn-error btn-outline btn-sm"
+              onClick={() => handleDeleteService(service)}
+            >
               <IconTrash size={16} />
             </button>
           </div>
@@ -308,6 +340,27 @@ const ServiceList = () => {
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
         onAdd={handleAddService}
+      />
+
+      {/* Edit Service Modal */}
+      <EditServiceModal
+        isOpen={isEditModalOpen}
+        onClose={() => setIsEditModalOpen(false)}
+        onUpdate={handleUpdateService}
+        service={editingService}
+      />
+
+      {/* Delete Confirm Modal */}
+      <DeleteConfirmModal
+        isOpen={isDeleteModalOpen}
+        onClose={() => setIsDeleteModalOpen(false)}
+        onConfirm={confirmDeleteService}
+        item={deletingService}
+        title="刪除服務"
+        message="您確定要刪除這個服務嗎？"
+        itemDisplayName={deletingService?.name}
+        description="刪除後將無法恢復服務配置和相關資料。此操作無法復原。"
+        confirmButtonText="刪除服務"
       />
     </div>
   );

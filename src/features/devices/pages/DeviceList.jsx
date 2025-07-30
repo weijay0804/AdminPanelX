@@ -11,11 +11,17 @@ import {
 } from '@tabler/icons-react';
 import { mockDevices, mockServices } from '../../../shared/services/mockData';
 import AddDeviceModal from '../components/AddDeviceModal';
+import EditDeviceModal from '../components/EditDeviceModal';
+import DeleteConfirmModal from '../../../shared/components/DeleteConfirmModal';
 
 const DeviceList = () => {
   const [selectedType, setSelectedType] = useState('');
   const [devices, setDevices] = useState(mockDevices);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [editingDevice, setEditingDevice] = useState(null);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [deletingDevice, setDeletingDevice] = useState(null);
   
   const filteredDevices = devices.filter(device => {
     const matchesType = !selectedType || device.type === selectedType;
@@ -24,6 +30,26 @@ const DeviceList = () => {
 
   const handleAddDevice = (newDevice) => {
     setDevices(prev => [...prev, newDevice]);
+  };
+
+  const handleEditDevice = (device) => {
+    setEditingDevice(device);
+    setIsEditModalOpen(true);
+  };
+
+  const handleUpdateDevice = (updatedDevice) => {
+    setDevices(prev => prev.map(device => 
+      device.id === updatedDevice.id ? updatedDevice : device
+    ));
+  };
+
+  const handleDeleteDevice = (device) => {
+    setDeletingDevice(device);
+    setIsDeleteModalOpen(true);
+  };
+
+  const confirmDeleteDevice = (device) => {
+    setDevices(prev => prev.filter(d => d.id !== device.id));
   };
 
   const getDeviceIcon = (type) => {
@@ -89,11 +115,17 @@ const DeviceList = () => {
               <IconEye size={16} />
               查看詳情
             </Link>
-            <button className="btn btn-ghost btn-sm">
+            <button 
+              className="btn btn-ghost btn-sm"
+              onClick={() => handleEditDevice(device)}
+            >
               <IconEdit size={16} />
               編輯
             </button>
-            <button className="btn btn-error btn-outline btn-sm">
+            <button 
+              className="btn btn-error btn-outline btn-sm"
+              onClick={() => handleDeleteDevice(device)}
+            >
               <IconTrash size={16} />
             </button>
           </div>
@@ -191,6 +223,27 @@ const DeviceList = () => {
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
         onAdd={handleAddDevice}
+      />
+
+      {/* Edit Device Modal */}
+      <EditDeviceModal
+        isOpen={isEditModalOpen}
+        onClose={() => setIsEditModalOpen(false)}
+        onUpdate={handleUpdateDevice}
+        device={editingDevice}
+      />
+
+      {/* Delete Confirm Modal */}
+      <DeleteConfirmModal
+        isOpen={isDeleteModalOpen}
+        onClose={() => setIsDeleteModalOpen(false)}
+        onConfirm={confirmDeleteDevice}
+        item={deletingDevice}
+        title="刪除設備"
+        message="您確定要刪除這個設備嗎？"
+        itemDisplayName={deletingDevice?.name}
+        description="刪除設備後，該設備上的所有服務資訊也將被移除。此操作無法復原。"
+        confirmButtonText="刪除設備"
       />
     </div>
   );

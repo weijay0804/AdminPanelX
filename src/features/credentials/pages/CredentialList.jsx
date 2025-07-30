@@ -15,12 +15,18 @@ import {
 } from '@tabler/icons-react';
 import { mockCredentials, mockServices, mockDevices } from '../../../shared/services/mockData';
 import AddCredentialModal from '../components/AddCredentialModal';
+import EditCredentialModal from '../components/EditCredentialModal';
+import DeleteConfirmModal from '../../../shared/components/DeleteConfirmModal';
 
 const CredentialList = () => {
   const [selectedType, setSelectedType] = useState('');
   const [showPasswords, setShowPasswords] = useState({});
   const [credentials, setCredentials] = useState(mockCredentials);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [editingCredential, setEditingCredential] = useState(null);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [deletingCredential, setDeletingCredential] = useState(null);
   
   const filteredCredentials = credentials.filter(credential => {
     const matchesType = !selectedType || credential.type === selectedType;
@@ -29,6 +35,26 @@ const CredentialList = () => {
 
   const handleAddCredential = (newCredential) => {
     setCredentials(prev => [...prev, newCredential]);
+  };
+
+  const handleEditCredential = (credential) => {
+    setEditingCredential(credential);
+    setIsEditModalOpen(true);
+  };
+
+  const handleUpdateCredential = (updatedCredential) => {
+    setCredentials(prev => prev.map(credential => 
+      credential.id === updatedCredential.id ? updatedCredential : credential
+    ));
+  };
+
+  const handleDeleteCredential = (credential) => {
+    setDeletingCredential(credential);
+    setIsDeleteModalOpen(true);
+  };
+
+  const confirmDeleteCredential = (credential) => {
+    setCredentials(prev => prev.filter(c => c.id !== credential.id));
   };
 
   const getTypeIcon = (type) => {
@@ -189,11 +215,17 @@ const CredentialList = () => {
           </div>
 
           <div className="card-actions justify-end mt-4">
-            <button className="btn btn-ghost btn-sm">
+            <button 
+              className="btn btn-ghost btn-sm"
+              onClick={() => handleEditCredential(credential)}
+            >
               <IconEdit size={16} />
               編輯
             </button>
-            <button className="btn btn-error btn-outline btn-sm">
+            <button 
+              className="btn btn-error btn-outline btn-sm"
+              onClick={() => handleDeleteCredential(credential)}
+            >
               <IconTrash size={16} />
               刪除
             </button>
@@ -327,6 +359,27 @@ const CredentialList = () => {
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
         onAdd={handleAddCredential}
+      />
+
+      {/* Edit Credential Modal */}
+      <EditCredentialModal
+        isOpen={isEditModalOpen}
+        onClose={() => setIsEditModalOpen(false)}
+        onUpdate={handleUpdateCredential}
+        credential={editingCredential}
+      />
+
+      {/* Delete Confirm Modal */}
+      <DeleteConfirmModal
+        isOpen={isDeleteModalOpen}
+        onClose={() => setIsDeleteModalOpen(false)}
+        onConfirm={confirmDeleteCredential}
+        item={deletingCredential}
+        title="刪除帳密"
+        message="您確定要刪除這個帳密嗎？"
+        itemDisplayName={deletingCredential?.name}
+        description="刪除後將無法恢復帳號密碼資訊。請確保您不再需要這些資訊。"
+        confirmButtonText="刪除帳密"
       />
     </div>
   );

@@ -112,7 +112,13 @@ const DeviceDetail = () => {
             <Link to={`/services/${service.id}`} className="btn btn-primary btn-sm">
               查看詳情
             </Link>
-            <button className="btn btn-ghost btn-sm">
+            <button 
+              className="btn btn-ghost btn-sm"
+              onClick={() => {
+                // TODO: 實作服務編輯功能
+                console.log('編輯服務:', service.id);
+              }}
+            >
               <IconEdit size={16} />
             </button>
           </div>

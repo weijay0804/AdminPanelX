@@ -117,11 +117,23 @@ const ServiceDetail = () => {
           <div className={`badge ${getStatusBadge(service.status)} badge-lg`}>
             {getStatusText(service.status)}
           </div>
-          <button className="btn btn-ghost">
+          <button 
+            className="btn btn-ghost"
+            onClick={() => {
+              // TODO: 實作服務編輯功能
+              console.log('編輯服務:', service.id);
+            }}
+          >
             <IconEdit size={20} />
             編輯
           </button>
-          <button className="btn btn-error btn-outline">
+          <button 
+            className="btn btn-error btn-outline"
+            onClick={() => {
+              // TODO: 實作服務刪除功能
+              console.log('刪除服務:', service.id);
+            }}
+          >
             <IconTrash size={20} />
             刪除
           </button>

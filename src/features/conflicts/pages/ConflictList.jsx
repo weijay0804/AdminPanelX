@@ -15,12 +15,46 @@ import { mockConflicts, mockDevices, mockServices } from '../../../shared/servic
 const ConflictList = () => {
   const [selectedSeverity, setSelectedSeverity] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('');
+  const [conflicts, setConflicts] = useState(mockConflicts);
+  const [isScanning, setIsScanning] = useState(false);
   
-  const filteredConflicts = mockConflicts.filter(conflict => {
+  const filteredConflicts = conflicts.filter(conflict => {
     const matchesSeverity = !selectedSeverity || conflict.severity === selectedSeverity;
     const matchesStatus = !selectedStatus || conflict.status === selectedStatus;
     return matchesSeverity && matchesStatus;
   });
+
+  // 處理衝突管理功能
+  const handleMarkAsResolved = (conflictId) => {
+    setConflicts(prev => prev.map(conflict => 
+      conflict.id === conflictId 
+        ? { ...conflict, status: 'resolved', resolvedAt: new Date() }
+        : conflict
+    ));
+  };
+
+  const handleViewDetails = (conflict) => {
+    // TODO: 實作詳細資訊模態框或導航到詳細頁面
+    console.log('查看衝突詳情:', conflict);
+    alert(`衝突詳情:\n設備: ${mockDevices.find(d => d.id === conflict.deviceId)?.name}\nPort: ${conflict.port}\n影響服務: ${conflict.services.join(', ')}`);
+  };
+
+  const handleViewResolutionHistory = (conflict) => {
+    // TODO: 實作解決記錄查看功能
+    console.log('查看解決記錄:', conflict);
+    alert(`解決記錄:\n解決時間: ${conflict.resolvedAt?.toLocaleString() || '未解決'}\n狀態: ${conflict.status === 'resolved' ? '已解決' : '未解決'}`);
+  };
+
+  const handleRescan = async () => {
+    setIsScanning(true);
+    // 模擬掃描過程
+    setTimeout(() => {
+      console.log('重新掃描 Port 衝突...');
+      // TODO: 實作實際的掃描邏輯
+      setIsScanning(false);
+      alert('掃描完成！已更新衝突清單。');
+    }, 2000);
+  };
 
   const getSeverityIcon = (severity) => {
     switch (severity) {
@@ -137,16 +171,25 @@ const ConflictList = () => {
           <div className="card-actions justify-end mt-4">
             {conflict.status === 'active' ? (
               <>
-                <button className="btn btn-success btn-sm">
+                <button 
+                  className="btn btn-success btn-sm"
+                  onClick={() => handleMarkAsResolved(conflict.id)}
+                >
                   <IconCheck size={16} />
                   標記為已解決
                 </button>
-                <button className="btn btn-primary btn-sm">
+                <button 
+                  className="btn btn-primary btn-sm"
+                  onClick={() => handleViewDetails(conflict)}
+                >
                   查看詳細資訊
                 </button>
               </>
             ) : (
-              <button className="btn btn-ghost btn-sm">
+              <button 
+                className="btn btn-ghost btn-sm"
+                onClick={() => handleViewResolutionHistory(conflict)}
+              >
                 查看解決記錄
               </button>
             )}
@@ -203,17 +246,28 @@ const ConflictList = () => {
           <h1 className="text-3xl font-bold">Port 衝突檢查</h1>
           <p className="text-base-content/70 mt-1">監控並解決 Port 使用衝突</p>
         </div>
-        <button className="btn btn-primary">
-          重新掃描
+        <button 
+          className="btn btn-primary"
+          onClick={handleRescan}
+          disabled={isScanning}
+        >
+          {isScanning ? (
+            <>
+              <span className="loading loading-spinner loading-sm"></span>
+              掃描中...
+            </>
+          ) : (
+            '重新掃描'
+          )}
         </button>
       </div>
 
       {/* Status Alert */}
-      {mockConflicts.filter(c => c.status === 'active').length > 0 ? (
+      {conflicts.filter(c => c.status === 'active').length > 0 ? (
         <div className="alert alert-error">
           <IconAlertTriangle size={24} />
           <div>
-            <h3 className="font-bold">發現 {mockConflicts.filter(c => c.status === 'active').length} 個未解決的衝突！</h3>
+            <h3 className="font-bold">發現 {conflicts.filter(c => c.status === 'active').length} 個未解決的衝突！</h3>
             <div className="text-xs">
               請盡快處理以避免服務異常
             </div>
@@ -272,7 +326,7 @@ const ConflictList = () => {
             <IconAlertTriangle size={32} />
           </div>
           <div className="stat-title">總衝突數</div>
-          <div className="stat-value text-error">{mockConflicts.length}</div>
+          <div className="stat-value text-error">{conflicts.length}</div>
           <div className="stat-desc">發現的衝突</div>
         </div>
         <div className="stat">
@@ -281,7 +335,7 @@ const ConflictList = () => {
           </div>
           <div className="stat-title">未解決</div>
           <div className="stat-value text-warning">
-            {mockConflicts.filter(c => c.status === 'active').length}
+            {conflicts.filter(c => c.status === 'active').length}
           </div>
           <div className="stat-desc">需要處理</div>
         </div>
@@ -291,7 +345,7 @@ const ConflictList = () => {
           </div>
           <div className="stat-title">已解決</div>
           <div className="stat-value text-success">
-            {mockConflicts.filter(c => c.status === 'resolved').length}
+            {conflicts.filter(c => c.status === 'resolved').length}
           </div>
           <div className="stat-desc">成功修復</div>
         </div>
@@ -301,7 +355,7 @@ const ConflictList = () => {
           </div>
           <div className="stat-title">影響設備</div>
           <div className="stat-value text-info">
-            {new Set(mockConflicts.map(c => c.deviceId)).size}
+            {new Set(conflicts.map(c => c.deviceId)).size}
           </div>
           <div className="stat-desc">受影響設備數</div>
         </div>
@@ -317,7 +371,7 @@ const ConflictList = () => {
               <ConflictCard key={conflict.id} conflict={conflict} />
             ))}
           </div>
-        ) : mockConflicts.length === 0 ? (
+        ) : conflicts.length === 0 ? (
           <div className="text-center py-12 bg-base-100 rounded-lg">
             <IconShieldCheck size={64} className="mx-auto text-success mb-4" />
             <h3 className="text-lg font-medium text-success mb-2">
@@ -326,8 +380,19 @@ const ConflictList = () => {
             <p className="text-base-content/50 mb-4">
               所有服務的 Port 配置都是正常的
             </p>
-            <button className="btn btn-primary">
-              重新掃描
+            <button 
+              className="btn btn-primary"
+              onClick={handleRescan}
+              disabled={isScanning}
+            >
+              {isScanning ? (
+                <>
+                  <span className="loading loading-spinner loading-sm"></span>
+                  掃描中...
+                </>
+              ) : (
+                '重新掃描'
+              )}
             </button>
           </div>
         ) : (
