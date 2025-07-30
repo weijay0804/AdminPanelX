@@ -14,15 +14,22 @@ import {
   IconSettings
 } from '@tabler/icons-react';
 import { mockCredentials, mockServices, mockDevices } from '../../../shared/services/mockData';
+import AddCredentialModal from '../components/AddCredentialModal';
 
 const CredentialList = () => {
   const [selectedType, setSelectedType] = useState('');
   const [showPasswords, setShowPasswords] = useState({});
+  const [credentials, setCredentials] = useState(mockCredentials);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   
-  const filteredCredentials = mockCredentials.filter(credential => {
+  const filteredCredentials = credentials.filter(credential => {
     const matchesType = !selectedType || credential.type === selectedType;
     return matchesType;
   });
+
+  const handleAddCredential = (newCredential) => {
+    setCredentials(prev => [...prev, newCredential]);
+  };
 
   const getTypeIcon = (type) => {
     switch (type) {
@@ -204,7 +211,10 @@ const CredentialList = () => {
           <h1 className="text-3xl font-bold">帳密管理</h1>
           <p className="text-base-content/70 mt-1">管理所有服務的帳號密碼</p>
         </div>
-        <button className="btn btn-primary">
+        <button 
+          className="btn btn-primary"
+          onClick={() => setIsAddModalOpen(true)}
+        >
           <IconPlus size={20} />
           新增帳密
         </button>
@@ -259,27 +269,27 @@ const CredentialList = () => {
       <div className="stats stats-vertical lg:stats-horizontal shadow w-full">
         <div className="stat">
           <div className="stat-title">總帳密數</div>
-          <div className="stat-value text-primary">{mockCredentials.length}</div>
+          <div className="stat-value text-primary">{credentials.length}</div>
           <div className="stat-desc">所有服務</div>
         </div>
         <div className="stat">
           <div className="stat-title">Web Console</div>
           <div className="stat-value">
-            {mockCredentials.filter(c => c.type === 'Web Console').length}
+            {credentials.filter(c => c.type === 'Web Console').length}
           </div>
           <div className="stat-desc">網頁控制台</div>
         </div>
         <div className="stat">
           <div className="stat-title">Database</div>
           <div className="stat-value">
-            {mockCredentials.filter(c => c.type === 'Database').length}
+            {credentials.filter(c => c.type === 'Database').length}
           </div>
           <div className="stat-desc">資料庫帳號</div>
         </div>
         <div className="stat">
           <div className="stat-title">SSH</div>
           <div className="stat-value">
-            {mockCredentials.filter(c => c.type === 'SSH').length}
+            {credentials.filter(c => c.type === 'SSH').length}
           </div>
           <div className="stat-desc">遠端連線</div>
         </div>
@@ -302,12 +312,22 @@ const CredentialList = () => {
           <p className="text-base-content/50 mb-4">
             請調整篩選條件或新增帳密
           </p>
-          <button className="btn btn-primary">
+          <button 
+            className="btn btn-primary"
+            onClick={() => setIsAddModalOpen(true)}
+          >
             <IconPlus size={20} />
             新增帳密
           </button>
         </div>
       )}
+
+      {/* Add Credential Modal */}
+      <AddCredentialModal
+        isOpen={isAddModalOpen}
+        onClose={() => setIsAddModalOpen(false)}
+        onAdd={handleAddCredential}
+      />
     </div>
   );
 };

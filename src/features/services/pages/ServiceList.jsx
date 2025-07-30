@@ -14,18 +14,25 @@ import {
   IconTerminal2
 } from '@tabler/icons-react';
 import { mockServices, mockDevices } from '../../../shared/services/mockData';
+import AddServiceModal from '../components/AddServiceModal';
 
 const ServiceList = () => {
   const [selectedStatus, setSelectedStatus] = useState('');
   const [selectedExecutionType, setSelectedExecutionType] = useState('');
   const [selectedServiceType, setSelectedServiceType] = useState('');
+  const [services, setServices] = useState(mockServices);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   
-  const filteredServices = mockServices.filter(service => {
+  const filteredServices = services.filter(service => {
     const matchesStatus = !selectedStatus || service.status === selectedStatus;
     const matchesExecution = !selectedExecutionType || service.executionType === selectedExecutionType;
     const matchesServiceType = !selectedServiceType || service.serviceType === selectedServiceType;
     return matchesStatus && matchesExecution && matchesServiceType;
   });
+
+  const handleAddService = (newService) => {
+    setServices(prev => [...prev, newService]);
+  };
 
   const getStatusIcon = (status) => {
     switch (status) {
@@ -182,7 +189,10 @@ const ServiceList = () => {
           <h1 className="text-3xl font-bold">服務管理</h1>
           <p className="text-base-content/70 mt-1">管理所有設備上的服務</p>
         </div>
-        <button className="btn btn-primary">
+        <button 
+          className="btn btn-primary"
+          onClick={() => setIsAddModalOpen(true)}
+        >
           <IconPlus size={20} />
           新增服務
         </button>
@@ -240,27 +250,27 @@ const ServiceList = () => {
       <div className="stats stats-vertical lg:stats-horizontal shadow w-full">
         <div className="stat">
           <div className="stat-title">總服務數</div>
-          <div className="stat-value text-primary">{mockServices.length}</div>
+          <div className="stat-value text-primary">{services.length}</div>
           <div className="stat-desc">跨所有設備</div>
         </div>
         <div className="stat">
           <div className="stat-title">運行中</div>
           <div className="stat-value text-success">
-            {mockServices.filter(s => s.status === 'running').length}
+            {services.filter(s => s.status === 'running').length}
           </div>
           <div className="stat-desc">正常運行</div>
         </div>
         <div className="stat">
           <div className="stat-title">業務服務</div>
           <div className="stat-value text-primary">
-            {mockServices.filter(s => s.serviceType === 'Business').length}
+            {services.filter(s => s.serviceType === 'Business').length}
           </div>
           <div className="stat-desc">核心業務邏輯</div>
         </div>
         <div className="stat">
           <div className="stat-title">基礎設施</div>
           <div className="stat-value text-secondary">
-            {mockServices.filter(s => s.serviceType === 'Infrastructure').length}
+            {services.filter(s => s.serviceType === 'Infrastructure').length}
           </div>
           <div className="stat-desc">支援服務</div>
         </div>
@@ -283,12 +293,22 @@ const ServiceList = () => {
           <p className="text-base-content/50 mb-4">
             請調整篩選條件或新增服務
           </p>
-          <button className="btn btn-primary">
+          <button 
+            className="btn btn-primary"
+            onClick={() => setIsAddModalOpen(true)}
+          >
             <IconPlus size={20} />
             新增服務
           </button>
         </div>
       )}
+
+      {/* Add Service Modal */}
+      <AddServiceModal
+        isOpen={isAddModalOpen}
+        onClose={() => setIsAddModalOpen(false)}
+        onAdd={handleAddService}
+      />
     </div>
   );
 };

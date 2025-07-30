@@ -10,14 +10,21 @@ import {
   IconDatabase
 } from '@tabler/icons-react';
 import { mockDevices, mockServices } from '../../../shared/services/mockData';
+import AddDeviceModal from '../components/AddDeviceModal';
 
 const DeviceList = () => {
   const [selectedType, setSelectedType] = useState('');
+  const [devices, setDevices] = useState(mockDevices);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   
-  const filteredDevices = mockDevices.filter(device => {
+  const filteredDevices = devices.filter(device => {
     const matchesType = !selectedType || device.type === selectedType;
     return matchesType;
   });
+
+  const handleAddDevice = (newDevice) => {
+    setDevices(prev => [...prev, newDevice]);
+  };
 
   const getDeviceIcon = (type) => {
     switch (type) {
@@ -103,7 +110,10 @@ const DeviceList = () => {
           <h1 className="text-3xl font-bold">設備管理</h1>
           <p className="text-base-content/70 mt-1">管理所有公司內部設備</p>
         </div>
-        <button className="btn btn-primary">
+        <button 
+          className="btn btn-primary"
+          onClick={() => setIsAddModalOpen(true)}
+        >
           <IconPlus size={20} />
           新增設備
         </button>
@@ -134,12 +144,12 @@ const DeviceList = () => {
       <div className="stats stats-vertical lg:stats-horizontal shadow w-full">
         <div className="stat">
           <div className="stat-title">總設備數</div>
-          <div className="stat-value text-primary">{mockDevices.length}</div>
+          <div className="stat-value text-primary">{devices.length}</div>
           <div className="stat-desc">目前管理中</div>
         </div>
         <div className="stat">
           <div className="stat-title">伺服器</div>
-          <div className="stat-value">{mockDevices.filter(d => d.type === 'Server').length}</div>
+          <div className="stat-value">{devices.filter(d => d.type === 'Server').length}</div>
           <div className="stat-desc">Server 類型</div>
         </div>
         <div className="stat">
@@ -166,12 +176,22 @@ const DeviceList = () => {
           <p className="text-base-content/50 mb-4">
             請調整篩選條件或新增設備
           </p>
-          <button className="btn btn-primary">
+          <button 
+            className="btn btn-primary"
+            onClick={() => setIsAddModalOpen(true)}
+          >
             <IconPlus size={20} />
             新增設備
           </button>
         </div>
       )}
+
+      {/* Add Device Modal */}
+      <AddDeviceModal
+        isOpen={isAddModalOpen}
+        onClose={() => setIsAddModalOpen(false)}
+        onAdd={handleAddDevice}
+      />
     </div>
   );
 };
