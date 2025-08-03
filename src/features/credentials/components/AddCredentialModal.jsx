@@ -39,9 +39,7 @@ const AddCredentialModal = ({ isOpen, onClose, onAdd }) => {
     setFieldValue('tags', formData.tags.filter((_, i) => i !== index));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    
+  const handleSubmit = () => {
     if (!validateForm()) {
       return;
     }
@@ -97,54 +95,43 @@ const AddCredentialModal = ({ isOpen, onClose, onAdd }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {/* 基本資訊 */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* 帳密名稱 */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text">帳密名稱 *</span>
-              </label>
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                className={`input input-bordered ${errors.name ? 'input-error' : ''}`}
-                placeholder="例如: MySQL Admin Account"
-              />
-              {errors.name && (
-                <label className="label">
-                  <span className="label-text-alt text-error">{errors.name}</span>
-                </label>
-              )}
-            </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* 帳密名稱 */}
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">帳密名稱（必填）</legend>
+            <input
+              type="text"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              className={`input input-bordered ${errors.name ? 'input-error' : ''}`}
+              placeholder="例如：MySQL Admin Account"
+            />
+            {errors.name && (
+              <p className="text-error text-xs mt-1">{errors.name}</p>
+            )}
+          </fieldset>
 
-            {/* 帳密類型 */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text">類型</span>
-              </label>
-              <select
-                name="type"
-                value={formData.type}
-                onChange={handleChange}
-                className="select select-bordered"
-              >
-                <option value="Web Console">Web 控制台</option>
-                <option value="Database">資料庫</option>
-                <option value="SSH">SSH</option>
-                <option value="FTP">FTP</option>
-                <option value="Other">其他</option>
-              </select>
-            </div>
-          </div>
+          {/* 帳密類型 */}
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">帳密類型</legend>
+            <select
+              name="type"
+              value={formData.type}
+              onChange={handleChange}
+              className="select select-bordered"
+            >
+              <option value="Web Console">Web 控制台</option>
+              <option value="Database">資料庫</option>
+              <option value="SSH">SSH</option>
+              <option value="FTP">FTP</option>
+              <option value="Other">其他</option>
+            </select>
+          </fieldset>
 
-          {/* 關聯服務 */}
-          <div className="form-control">
-            <label className="label">
-              <span className="label-text">關聯服務 *</span>
-            </label>
+          {/* 關聯服務（跨兩欄） */}
+          <fieldset className="fieldset sm:col-span-2">
+            <legend className="fieldset-legend">關聯服務（必填）</legend>
             <select
               name="serviceId"
               value={formData.serviceId}
@@ -162,90 +149,70 @@ const AddCredentialModal = ({ isOpen, onClose, onAdd }) => {
               })}
             </select>
             {errors.serviceId && (
-              <label className="label">
-                <span className="label-text-alt text-error">{errors.serviceId}</span>
-              </label>
+              <p className="text-error text-xs mt-1">{errors.serviceId}</p>
             )}
-          </div>
+          </fieldset>
 
-          {/* 帳號密碼 */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* 帳號 */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text">帳號 *</span>
-              </label>
+          {/* 帳號 */}
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">帳號（必填）</legend>
+            <input
+              type="text"
+              name="username"
+              value={formData.username}
+              onChange={handleChange}
+              className={`input input-bordered ${errors.username ? 'input-error' : ''}`}
+              placeholder="例如：admin"
+            />
+            {errors.username && (
+              <p className="text-error text-xs mt-1">{errors.username}</p>
+            )}
+          </fieldset>
+
+          {/* 密碼 */}
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">密碼（必填）</legend>
+            <div className="input-group">
               <input
-                type="text"
-                name="username"
-                value={formData.username}
+                type={showPassword ? 'text' : 'password'}
+                name="password"
+                value={formData.password}
                 onChange={handleChange}
-                className={`input input-bordered ${errors.username ? 'input-error' : ''}`}
-                placeholder="例如: admin"
+                className={`input input-bordered flex-1 ${errors.password ? 'input-error' : ''}`}
+                placeholder="請輸入密碼"
               />
-              {errors.username && (
-                <label className="label">
-                  <span className="label-text-alt text-error">{errors.username}</span>
-                </label>
-              )}
+              <button
+                type="button"
+                className="btn btn-square"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? <IconEyeOff size={16} /> : <IconEye size={16} />}
+              </button>
             </div>
+            {errors.password && (
+              <p className="text-error text-xs mt-1">{errors.password}</p>
+            )}
+          </fieldset>
 
-            {/* 密碼 */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text">密碼 *</span>
-              </label>
-              <div className="input-group">
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  name="password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  className={`input input-bordered flex-1 ${errors.password ? 'input-error' : ''}`}
-                  placeholder="請輸入密碼"
-                />
-                <button
-                  type="button"
-                  className="btn btn-square"
-                  onClick={() => setShowPassword(!showPassword)}
-                >
-                  {showPassword ? <IconEyeOff size={16} /> : <IconEye size={16} />}
-                </button>
-              </div>
-              {errors.password && (
-                <label className="label">
-                  <span className="label-text-alt text-error">{errors.password}</span>
-                </label>
-              )}
-            </div>
-          </div>
-
-          {/* URL */}
-          <div className="form-control">
-            <label className="label">
-              <span className="label-text">網址</span>
-              <span className="label-text-alt">選填</span>
-            </label>
+          {/* URL（跨兩欄） */}
+          <fieldset className="fieldset sm:col-span-2">
+            <legend className="fieldset-legend">網址（選填）</legend>
             <input
               type="url"
               name="url"
               value={formData.url}
               onChange={handleChange}
               className={`input input-bordered ${errors.url ? 'input-error' : ''}`}
-              placeholder="例如: https://example.com:8080/admin"
+              placeholder="例如：https://example.com:8080/admin"
             />
             {errors.url && (
-              <label className="label">
-                <span className="label-text-alt text-error">{errors.url}</span>
-              </label>
+              <p className="text-error text-xs mt-1">{errors.url}</p>
             )}
-          </div>
+          </fieldset>
 
-          {/* 標籤 */}
-          <div className="form-control">
-            <label className="label">
-              <span className="label-text">標籤</span>
-            </label>
+          {/* 標籤（跨兩欄） */}
+          <fieldset className="fieldset sm:col-span-2">
+            <legend className="fieldset-legend">標籤（選填）</legend>
             <div className="space-y-2">
               <div className="flex gap-2">
                 <input
@@ -253,7 +220,7 @@ const AddCredentialModal = ({ isOpen, onClose, onAdd }) => {
                   value={tagInput}
                   onChange={(e) => setTagInput(e.target.value)}
                   className="input input-bordered input-sm flex-1"
-                  placeholder="例如: production, admin"
+                  placeholder="新增標籤"
                   onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addTag())}
                 />
                 <button
@@ -279,41 +246,36 @@ const AddCredentialModal = ({ isOpen, onClose, onAdd }) => {
                 ))}
               </div>
             </div>
-          </div>
+          </fieldset>
 
-          {/* 描述 */}
-          <div className="form-control">
-            <label className="label">
-              <span className="label-text">描述</span>
-            </label>
+          {/* 描述（跨兩欄） */}
+          <fieldset className="fieldset sm:col-span-2">
+            <legend className="fieldset-legend">描述（選填）</legend>
             <textarea
               name="description"
               value={formData.description}
               onChange={handleChange}
               className="textarea textarea-bordered"
-              placeholder="帳密描述或用途說明（選填）"
-              rows="3"
+              placeholder="帳密描述或用途說明"
+              rows={3}
             />
-          </div>
+          </fieldset>
 
-          {/* 按鈕區域 */}
-          <div className="modal-action">
-            <button
-              type="button"
-              className="btn btn-ghost"
-              onClick={handleClose}
-            >
+          {/* 按鈕組（跨兩欄，水平排列） */}
+          <div className="sm:col-span-2 flex justify-end space-x-2">
+            <button type="button" className="btn btn-ghost" onClick={handleClose}>
               取消
             </button>
             <button
-              type="submit"
-              className="btn btn-primary"
+              type="button"
+              className="btn btn-primary flex items-center"
+              onClick={handleSubmit}
             >
-              <IconPlus size={20} />
+              <IconPlus size={20} className="mr-1" />
               新增帳密
             </button>
           </div>
-        </form>
+        </div>
       </div>
     </div>
   );

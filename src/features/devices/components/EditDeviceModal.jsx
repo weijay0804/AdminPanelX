@@ -36,9 +36,7 @@ const EditDeviceModal = ({ isOpen, onClose, onUpdate, device }) => {
     }
   }, [device, setFormValues]);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    
+  const handleSubmit = () => {
     if (!validateForm()) {
       return;
     }
@@ -74,72 +72,58 @@ const EditDeviceModal = ({ isOpen, onClose, onUpdate, device }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* 設備名稱 */}
-          <div className="form-control">
-            <label className="label">
-              <span className="label-text">設備名稱 *</span>
-            </label>
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">設備名稱（必填）</legend>
             <input
               type="text"
               name="name"
               value={formData.name}
               onChange={handleChange}
               className={`input input-bordered ${errors.name ? 'input-error' : ''}`}
-              placeholder="例如: Production Server 01"
+              placeholder="例如：正式機"
             />
             {errors.name && (
-              <label className="label">
-                <span className="label-text-alt text-error">{errors.name}</span>
-              </label>
+              <p className="text-error text-xs mt-1">{errors.name}</p>
             )}
-          </div>
+          </fieldset>
 
           {/* IP 位址 */}
-          <div className="form-control">
-            <label className="label">
-              <span className="label-text">IP 位址 *</span>
-            </label>
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">IP 位址（必填）</legend>
             <input
               type="text"
               name="ip"
               value={formData.ip}
               onChange={handleChange}
               className={`input input-bordered ${errors.ip ? 'input-error' : ''}`}
-              placeholder="例如: 192.168.1.100"
+              placeholder="例如：192.168.1.100"
             />
             {errors.ip && (
-              <label className="label">
-                <span className="label-text-alt text-error">{errors.ip}</span>
-              </label>
+              <p className="text-error text-xs mt-1">{errors.ip}</p>
             )}
-          </div>
+          </fieldset>
 
           {/* 作業系統 */}
-          <div className="form-control">
-            <label className="label">
-              <span className="label-text">作業系統 *</span>
-            </label>
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">作業系統（必填）</legend>
             <input
               type="text"
               name="os"
               value={formData.os}
               onChange={handleChange}
               className={`input input-bordered ${errors.os ? 'input-error' : ''}`}
-              placeholder="例如: Ubuntu 22.04"
+              placeholder="例如：Ubuntu 22.04"
             />
             {errors.os && (
-              <label className="label">
-                <span className="label-text-alt text-error">{errors.os}</span>
-              </label>
+              <p className="text-error text-xs mt-1">{errors.os}</p>
             )}
-          </div>
+          </fieldset>
 
           {/* 設備類型 */}
-          <div className="form-control">
-            <label className="label">
-              <span className="label-text">設備類型</span>
-            </label>
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">設備類型</legend>
             <select
               name="type"
               value={formData.type}
@@ -150,61 +134,52 @@ const EditDeviceModal = ({ isOpen, onClose, onUpdate, device }) => {
               <option value="NAS">NAS</option>
               <option value="Router">路由器</option>
             </select>
-          </div>
+          </fieldset>
 
           {/* 位置 */}
-          <div className="form-control">
-            <label className="label">
-              <span className="label-text">位置 *</span>
-            </label>
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">位置（必填）</legend>
             <input
               type="text"
               name="location"
               value={formData.location}
               onChange={handleChange}
               className={`input input-bordered ${errors.location ? 'input-error' : ''}`}
-              placeholder="例如: 機房 A-01"
+              placeholder="例如：機房 A-01"
             />
             {errors.location && (
-              <label className="label">
-                <span className="label-text-alt text-error">{errors.location}</span>
-              </label>
+              <p className="text-error text-xs mt-1">{errors.location}</p>
             )}
-          </div>
+          </fieldset>
 
-          {/* 描述 */}
-          <div className="form-control">
-            <label className="label">
-              <span className="label-text">描述</span>
-            </label>
+          {/* 描述（跨兩欄） */}
+          <fieldset className="fieldset sm:col-span-2">
+            <legend className="fieldset-legend">描述（選填）</legend>
             <textarea
               name="description"
               value={formData.description}
               onChange={handleChange}
               className="textarea textarea-bordered"
-              placeholder="設備描述（選填）"
-              rows="3"
+              placeholder="例如：這是一台伺服器，用於提供服務"
+              rows={3}
             />
-          </div>
+          </fieldset>
 
-          {/* 按鈕區域 */}
-          <div className="modal-action">
-            <button
-              type="button"
-              className="btn btn-ghost"
-              onClick={handleClose}
-            >
+          {/* 按鈕組（跨兩欄，水平排列） */}
+          <div className="sm:col-span-2 flex justify-end space-x-2">
+            <button type="button" className="btn btn-ghost" onClick={handleClose}>
               取消
             </button>
             <button
-              type="submit"
-              className="btn btn-primary"
+              type="button"
+              className="btn btn-primary flex items-center"
+              onClick={handleSubmit}
             >
-              <IconCheck size={20} />
+              <IconCheck size={20} className="mr-1" />
               更新設備
             </button>
           </div>
-        </form>
+        </div>
       </div>
     </div>
   );

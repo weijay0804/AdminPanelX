@@ -141,9 +141,7 @@ const EditServiceModal = ({ isOpen, onClose, onUpdate, service }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    
+  const handleSubmit = () => {
     if (!validateForm()) {
       return;
     }
@@ -207,98 +205,79 @@ const EditServiceModal = ({ isOpen, onClose, onUpdate, service }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {/* 基本資訊 */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* 服務名稱 */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text">服務名稱 *</span>
-              </label>
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                className={`input input-bordered ${errors.name ? 'input-error' : ''}`}
-                placeholder="例如: Nginx Web Server"
-              />
-              {errors.name && (
-                <label className="label">
-                  <span className="label-text-alt text-error">{errors.name}</span>
-                </label>
-              )}
-            </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* 服務名稱 */}
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">服務名稱（必填）</legend>
+            <input
+              type="text"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              className={`input input-bordered ${errors.name ? 'input-error' : ''}`}
+              placeholder="例如：Nginx Web Server"
+            />
+            {errors.name && (
+              <p className="text-error text-xs mt-1">{errors.name}</p>
+            )}
+          </fieldset>
 
-            {/* 設備選擇 */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text">部署設備 *</span>
-              </label>
-              <select
-                name="deviceId"
-                value={formData.deviceId}
-                onChange={handleChange}
-                className={`select select-bordered ${errors.deviceId ? 'select-error' : ''}`}
-              >
-                <option value="">請選擇設備</option>
-                {mockDevices.map(device => (
-                  <option key={device.id} value={device.id}>
-                    {device.name} ({device.ip})
-                  </option>
-                ))}
-              </select>
-              {errors.deviceId && (
-                <label className="label">
-                  <span className="label-text-alt text-error">{errors.deviceId}</span>
-                </label>
-              )}
-            </div>
+          {/* 設備選擇 */}
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">部署設備（必填）</legend>
+            <select
+              name="deviceId"
+              value={formData.deviceId}
+              onChange={handleChange}
+              className={`select select-bordered ${errors.deviceId ? 'select-error' : ''}`}
+            >
+              <option value="">請選擇設備</option>
+              {mockDevices.map(device => (
+                <option key={device.id} value={device.id}>
+                  {device.name} ({device.ip})
+                </option>
+              ))}
+            </select>
+            {errors.deviceId && (
+              <p className="text-error text-xs mt-1">{errors.deviceId}</p>
+            )}
+          </fieldset>
 
-            {/* Port */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text">Port *</span>
-              </label>
-              <input
-                type="number"
-                name="port"
-                value={formData.port}
-                onChange={handleChange}
-                className={`input input-bordered ${errors.port ? 'input-error' : ''}`}
-                placeholder="例如: 80"
-                min="1"
-                max="65535"
-              />
-              {errors.port && (
-                <label className="label">
-                  <span className="label-text-alt text-error">{errors.port}</span>
-                </label>
-              )}
-            </div>
+          {/* Port */}
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">Port（必填）</legend>
+            <input
+              type="number"
+              name="port"
+              value={formData.port}
+              onChange={handleChange}
+              className={`input input-bordered ${errors.port ? 'input-error' : ''}`}
+              placeholder="例如：80"
+              min="1"
+              max="65535"
+            />
+            {errors.port && (
+              <p className="text-error text-xs mt-1">{errors.port}</p>
+            )}
+          </fieldset>
 
-            {/* 服務類型 */}
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text">服務類型</span>
-              </label>
-              <select
-                name="serviceType"
-                value={formData.serviceType}
-                onChange={handleChange}
-                className="select select-bordered"
-              >
-                <option value="Business">業務服務</option>
-                <option value="Infrastructure">基礎設施</option>
-              </select>
-            </div>
-          </div>
+          {/* 服務類型 */}
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">服務類型</legend>
+            <select
+              name="serviceType"
+              value={formData.serviceType}
+              onChange={handleChange}
+              className="select select-bordered"
+            >
+              <option value="Business">業務服務</option>
+              <option value="Infrastructure">基礎設施</option>
+            </select>
+          </fieldset>
 
           {/* 服務狀態 */}
-          <div className="form-control">
-            <label className="label">
-              <span className="label-text">服務狀態</span>
-            </label>
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">服務狀態</legend>
             <select
               name="status"
               value={formData.status}
@@ -309,13 +288,11 @@ const EditServiceModal = ({ isOpen, onClose, onUpdate, service }) => {
               <option value="stopped">已停止</option>
               <option value="error">錯誤</option>
             </select>
-          </div>
+          </fieldset>
 
-          {/* 執行方式 */}
-          <div className="form-control">
-            <label className="label">
-              <span className="label-text">執行方式</span>
-            </label>
+          {/* 執行方式（跨兩欄） */}
+          <fieldset className="fieldset sm:col-span-2">
+            <legend className="fieldset-legend">執行方式</legend>
             <div className="flex gap-4">
               {['Docker', 'Systemd', 'Binary'].map(type => {
                 const Icon = getExecutionIcon(type);
@@ -337,7 +314,7 @@ const EditServiceModal = ({ isOpen, onClose, onUpdate, service }) => {
                 );
               })}
             </div>
-          </div>
+          </fieldset>
 
           {/* Docker 相關設定 */}
           {formData.executionType === 'Docker' && (
@@ -524,14 +501,15 @@ const EditServiceModal = ({ isOpen, onClose, onUpdate, service }) => {
               取消
             </button>
             <button
-              type="submit"
-              className="btn btn-primary"
+              type="button"
+              className="btn btn-primary flex items-center"
+              onClick={handleSubmit}
             >
-              <IconCheck size={20} />
+              <IconCheck size={20} className="mr-1" />
               更新服務
             </button>
           </div>
-        </form>
+        </div>
       </div>
     </div>
   );

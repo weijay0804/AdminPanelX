@@ -9,22 +9,22 @@ import CredentialList from './features/credentials/pages/CredentialList';
 import ConflictList from './features/conflicts/pages/ConflictList';
 
 function App() {
-  return (
-    <Router>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/devices" element={<DeviceList />} />
-          <Route path="/devices/:deviceId" element={<DeviceDetail />} />
-          <Route path="/services" element={<ServiceList />} />
+    return (
+        <Router>
+            <Layout>
+                <Routes>
+                    <Route path="/" element={<DeviceList />} />
+                    {/* <Route path="/dashboard" element={<Dashboard />} /> */}
+                    <Route path="/devices" element={<DeviceList />} />
+                    <Route path="/devices/:deviceId" element={<DeviceDetail />} />
+                    {/* <Route path="/services" element={<ServiceList />} />
           <Route path="/services/:serviceId" element={<ServiceDetail />} />
           <Route path="/credentials" element={<CredentialList />} />
-          <Route path="/conflicts" element={<ConflictList />} />
-        </Routes>
-      </Layout>
-    </Router>
-  );
+          <Route path="/conflicts" element={<ConflictList />} /> */}
+                </Routes>
+            </Layout>
+        </Router>
+    );
 }
 
 export default App;
